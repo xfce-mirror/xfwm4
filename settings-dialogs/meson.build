@@ -75,7 +75,6 @@ executable(
   sources: xfwm4_resources_c,
   c_args: [
     '-DG_LOG_DOMAIN="@0@"'.format('xfwm4-workspace-settings'),
-    '-DWNCK_I_KNOW_THIS_IS_UNSTABLE=1',
   ],
   include_directories: [
     include_directories('..'),
@@ -85,8 +84,9 @@ executable(
     gtk,
     libxfce4ui,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
-    libwnck,
+    libx11,
   ],
   link_with: [
     libxfwm_common,
