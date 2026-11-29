@@ -111,7 +111,7 @@ msgid ""
 "windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title"
 " bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll "
 "up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
-msgstr "vensters;gedrag;instellingen;voorkeuren;roteren;afwisselen;scherpstelling;verheft;toegankelijkheid;toets;verplaatsen;verbergen;omlijsting;titelbalk;gemaximaliseerd;tegelen;scherm;rand;muiswiel;oprollen;werkbladen;plaatsing;beeldsamensteller;beeldsamenstelling;inschakelen;uitschakelen;schaduwen;decoraties;ondoorzichtigheid;herschalen;inactief;voorbeeldweergave;compiz;overgangen;"
+msgstr "vensters;gedrag;instellingen;voorkeuren;roteren;schuiven;cyclisch;afwisselen;scherpstelling;verheft;toegankelijkheid;toets;verplaatsen;verbergen;omlijsting;titelbalk;gemaximaliseerd;tegelen;scherm;rand;muiswiel;oprollen;werkbladen;plaatsing;beeldsamensteller;beeldsamenstelling;inschakelen;uitschakelen;schaduwen;decoraties;ondoorzichtigheid;herschalen;inactief;voorbeeldweergave;compiz;overgangen;"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:4
 #: settings-dialogs/xfwm4-workspace-dialog.glade:44
@@ -435,7 +435,7 @@ msgstr "Sla vensters over die de eigenschappen 'pager overslaan'\nof 'taakbalk o
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:141
 msgid "Cycle _through minimized windows in most recently used order"
-msgstr "Schakel repeterend door geminimaliseerde vensters in volgorde van laatste gebruik"
+msgstr "Schuif _cyclisch door geminimaliseerde vensters in volgorde van laatste gebruik"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:157
 msgid "_Include hidden (i.e. iconified) windows"
