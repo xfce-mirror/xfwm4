@@ -1,4 +1,11 @@
 option(
+  'x11',
+  type: 'feature',
+  value: 'enabled',
+  description: 'Support for the X11 windowing system (if disabled, only the settings dialogs, themes, and icons will be built and installed)',
+)
+
+option(
   'xi2',
   type: 'feature',
   value: 'disabled',
