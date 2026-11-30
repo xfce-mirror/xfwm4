@@ -88,7 +88,7 @@ msgstr "Logu pārvaldnieks"
 
 #: settings-dialogs/xfce-wm-settings.desktop.in:5
 msgid "Configure window behavior and shortcuts"
-msgstr "Konfigurēt logu uzvedību un īsinājumtaustiņus"
+msgstr "Konfigurēt logu uzvedību un saīsnes"
 
 #: settings-dialogs/xfce-wm-settings.desktop.in:6
 msgid ""
@@ -96,7 +96,7 @@ msgid ""
 "bar;font;buttons;menu;minimize;maximize;shade;roll up;layout;keyboard "
 "shortcuts;focus;snapping;screen;workspaces;edges;corner;hide "
 "content;move;resize;moving;resizing;double click;"
-msgstr "logi;pārvaldība;iestatījumi;motīvi;stili;noformējums;virsraksta josla;fonts;pogas;izvēlne;minimizēt;maksimizēt;uzrullēt;izkārtojums;īsinājumtaustiņi;fokuss;piesaiste;ekrāns;darba vietas;malas;stūris;slēpt saturu;pārvietot;mainīt izmēru;dubultklikšķis;windows;management;settings;preferences;themes;styles;decorations;title bar;font;buttons;menu;minimize;maximize;shade;roll up;layout;keyboard shortcuts;focus;snapping;screen;workspaces;edges;corner;hide content;move;resize;moving;resizing;double click;"
+msgstr "logi;pārvaldība;iestatījumi;motīvi;stili;noformējums;virsraksta josla;fonts;pogas;izvēlne;minimizēt;maksimizēt;uzrullēt;izkārtojums;saīsnes;fokuss;piesaiste;ekrāns;darba vietas;malas;stūris;slēpt saturu;pārvietot;mainīt izmēru;dubultklikšķis;windows;management;settings;preferences;themes;styles;decorations;title bar;font;buttons;menu;minimize;maximize;shade;roll up;layout;keyboard shortcuts;focus;snapping;screen;workspaces;edges;corner;hide content;move;resize;moving;resizing;double click;"
 
 #: settings-dialogs/xfce-wmtweaks-settings.desktop.in:4
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:54
@@ -208,7 +208,7 @@ msgstr "_Stils"
 
 #: settings-dialogs/xfwm4-dialog.glade:553
 msgid "Define shortcuts to perform _window manager actions:"
-msgstr "Definēt _logu pārvaldnieka darbību īsinājumtaustiņus:"
+msgstr "Definēt _logu pārvaldnieka darbību saīsnes:"
 
 #: settings-dialogs/xfwm4-dialog.glade:613
 msgid "_Edit"
@@ -407,7 +407,7 @@ msgstr "Darbība"
 
 #: settings-dialogs/xfwm4-settings.c:499
 msgid "Shortcut"
-msgstr "Īsinājumtaustiņš"
+msgstr "Saīsne"
 
 #: settings-dialogs/xfwm4-settings.c:894
 #, c-format
@@ -422,7 +422,7 @@ msgstr "Neizdevās izveidot iestatījumu dialoglodziņu."
 msgid ""
 "This will reset all shortcuts to their default values. Do you really want to"
 " do this?"
-msgstr "Visi īsinājumtaustiņi tiks atiestatīti uz noklusējuma vērtībām. Vai tiešām vēlaties to darīt?"
+msgstr "Visas saīsnes tiks atiestatītas uz noklusējuma vērtībām. Vai tiešām vēlaties to darīt?"
 
 #: settings-dialogs/xfwm4-settings.c:1913
 msgid "Reset to Defaults"
@@ -534,7 +534,7 @@ msgstr "Pārslēgt darba vietas ar peles _ritenīti uz darbvirsmas"
 msgid ""
 "_Remember and recall previous workspace\n"
 "when switching via keyboard shortcuts"
-msgstr "_Atcerēties un atsaukt iepriekšējo darba vietu,\npārslēdzoties ar īsinājumtaustiņiem"
+msgstr "_Atcerēties un atsaukt iepriekšējo darba vietu,\npārslēdzoties ar saīsnēm"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:637
 msgid "Wrap workspaces depending on the actual desktop _layout"
@@ -762,11 +762,11 @@ msgstr "Atrullēt logu"
 
 #: src/menu.c:61
 msgid "_Fullscreen"
-msgstr "Pilnekrāna _režīms"
+msgstr "Pilnek_rāns"
 
 #: src/menu.c:62
 msgid "Leave _Fullscreen"
-msgstr "Iziet no pilnekrāna _režīma"
+msgstr "Iziet no pilnek_rāna"
 
 #: src/menu.c:63
 msgid "Context _Help"
