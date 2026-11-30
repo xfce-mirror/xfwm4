@@ -19,6 +19,7 @@
  */
 
 #include <string.h>
+
 #include <gdk/gdkx.h>
 
 #include "xfwm-common.h"
@@ -45,25 +46,6 @@ xfwm_widget_reparent (GtkWidget *widget,
       gtk_container_add (GTK_CONTAINER (new_parent), widget);
       g_object_unref (widget);
     }
-}
-
-
-
-void
-xfwm_get_screen_dimensions (gint *width, gint *height)
-{
-  GdkDisplay   *display;
-  GdkMonitor   *monitor;
-  GdkRectangle  geometry;
-
-  display = gdk_display_get_default ();
-  monitor = gdk_display_get_primary_monitor (display);
-  gdk_monitor_get_geometry (monitor, &geometry);
-
-  if (width != NULL)
-    *width = geometry.width;
-  if (height != NULL)
-    *height = geometry.height;
 }
 
 
