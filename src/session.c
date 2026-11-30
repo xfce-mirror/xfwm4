@@ -767,7 +767,9 @@ sessionStart (DisplayInfo *display_info)
 
     DBG ("Starting session client");
 
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     session = xfce_sm_client_get ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
     xfce_sm_client_set_restart_style (session, XFCE_SM_CLIENT_RESTART_IMMEDIATELY);
     xfce_sm_client_set_priority (session, XFCE_SM_CLIENT_PRIORITY_WM);
     display_info->session = session;
