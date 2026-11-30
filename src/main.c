@@ -673,7 +673,9 @@ main (int argc, char **argv)
     context = g_option_context_new (_("[ARGUMENTS...]"));
     g_option_context_add_main_entries (context, option_entries, GETTEXT_PACKAGE);
     g_option_context_add_group (context, gtk_get_option_group (FALSE));
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     g_option_context_add_group (context, xfce_sm_client_get_option_group (argc, argv));
+    G_GNUC_END_IGNORE_DEPRECATIONS
     if (!g_option_context_parse (context, &argc, &argv, &error))
     {
           g_print ("%s: %s.\n", PACKAGE_NAME, error->message);
