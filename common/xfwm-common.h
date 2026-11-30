@@ -42,8 +42,10 @@ gboolean          xfwm_monitor_is_primary               (GdkScreen *screen,
 
 gint              xfwm_get_n_monitors                   (GdkScreen    *screen);
 
+#ifdef ENABLE_X11
 gchar            *xfwm_make_display_name                (GdkScreen    *screen);
 
 gboolean          xfwm_is_default_screen                (GdkScreen    *screen);
+#endif
 
 #endif /* !__COMMON_H__ */

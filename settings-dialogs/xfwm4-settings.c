@@ -31,17 +31,21 @@
 #include <glib-object.h>
 
 #include <gdk/gdk.h>
-#include <gdk/gdkx.h>
 #include <gtk/gtk.h>
-#include <gtk/gtkx.h>
 
 #include <libxfce4util/libxfce4util.h>
 #include <libxfce4ui/libxfce4ui.h>
+#include <libxfce4windowing/libxfce4windowing.h>
 #include <xfconf/xfconf.h>
 #include <libxfce4kbd-private/xfce-shortcut-dialog.h>
 #include <libxfce4kbd-private/xfce-shortcuts-provider.h>
 #include <libxfce4kbd-private/xfce-shortcuts-xfwm4.h>
 #include <libxfce4kbd-private/xfce-shortcuts.h>
+
+#ifdef ENABLE_X11
+#include <gdk/gdkx.h>
+#include <gtk/gtkx.h>
+#endif
 
 #include <common/xfwm-common.h>
 
@@ -812,6 +816,7 @@ xfwm_settings_create_dialog (XfwmSettings *settings)
 
 
 
+#ifdef ENABLE_X11
 static GtkWidget *
 xfwm_settings_create_plug (XfwmSettings   *settings,
                            Window          socket_id)
@@ -830,6 +835,7 @@ xfwm_settings_create_plug (XfwmSettings   *settings,
 
   return plug;
 }
+#endif
 
 
 
@@ -855,10 +861,8 @@ main (int    argc,
       char **argv)
 {
   XfwmSettings *settings;
-  GtkWidget    *dialog;
-  GtkWidget    *plug;
+  GtkWidget    *dialog = NULL;
   GError       *error = NULL;
-  const gchar  *wm_name;
 
   xfce_textdomain (GETTEXT_PACKAGE, LOCALEDIR, "UTF-8");
 
@@ -874,12 +878,17 @@ main (int    argc,
       return EXIT_FAILURE;
     }
 
-  wm_name = gdk_x11_screen_get_window_manager_name (gdk_screen_get_default ());
-  if (G_UNLIKELY (g_ascii_strcasecmp (wm_name, "Xfwm4")))
+#ifdef ENABLE_X11
+  if (xfw_windowing_get () == XFW_WINDOWING_X11)
     {
-      g_print ("These settings cannot work with your current window manager (%s)\n", wm_name);
-      return EXIT_FAILURE;
+      const gchar *wm_name = gdk_x11_screen_get_window_manager_name (gdk_screen_get_default ());
+      if (G_UNLIKELY (g_ascii_strcasecmp (wm_name, "Xfwm4")))
+        {
+          g_print ("These settings cannot work with your current window manager (%s)\n", wm_name);
+          return EXIT_FAILURE;
+        }
     }
+#endif
 
   if (G_UNLIKELY (opt_version))
     {
@@ -907,32 +916,35 @@ main (int    argc,
       return EXIT_FAILURE;
     }
 
-  if (G_UNLIKELY (opt_socket_id == 0))
+#ifdef ENABLE_X11
+  if (opt_socket_id > 0 && xfw_windowing_get () == XFW_WINDOWING_X11)
+    {
+      GtkWidget *plug = xfwm_settings_create_plug (settings, opt_socket_id);
+      g_signal_connect (plug, "delete-event", G_CALLBACK (gtk_main_quit), NULL);
+
+      /* Stop startup notification */
+      gdk_notify_startup_complete ();
+    }
+  else
+#endif
     {
       dialog = xfwm_settings_create_dialog (settings);
       gtk_widget_show (dialog);
       g_signal_connect (dialog, "response", G_CALLBACK (xfwm_settings_response), NULL);
-
-      /* To prevent the settings dialog to be saved in the session */
-      gdk_x11_set_sm_client_id ("FAKE ID");
-
-      gtk_main ();
-
-      gtk_widget_destroy (dialog);
     }
-  else
+
+#ifdef ENABLE_X11
+  if (xfw_windowing_get () == XFW_WINDOWING_X11)
     {
-      plug = xfwm_settings_create_plug (settings, opt_socket_id);
-      g_signal_connect (plug, "delete-event", G_CALLBACK (gtk_main_quit), NULL);
-
       /* To prevent the settings dialog to be saved in the session */
       gdk_x11_set_sm_client_id ("FAKE ID");
-
-      /* Stop startup notification */
-      gdk_notify_startup_complete ();
-
-      gtk_main ();
     }
+#endif
+
+    gtk_main ();
+
+    if (dialog != NULL)
+      gtk_widget_destroy (dialog);
 
   g_object_unref (settings);
 

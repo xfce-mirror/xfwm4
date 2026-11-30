@@ -19,7 +19,10 @@
  */
 
 #include <string.h>
+
+#ifdef ENABLE_X11
 #include <gdk/gdkx.h>
+#endif
 
 #include "xfwm-common.h"
 #define DEFAULT_REFRESH_RATE 30
@@ -169,6 +172,7 @@ xfwm_get_n_monitors (GdkScreen *screen)
 
 
 
+#ifdef ENABLE_X11
 static gchar *
 substitute_screen_number (const gchar *display_name,
                           gint         screen_number)
@@ -211,3 +215,4 @@ xfwm_is_default_screen (GdkScreen *screen)
 {
   return gdk_x11_screen_get_screen_number (screen) == gdk_x11_get_default_screen();
 }
+#endif

@@ -24,21 +24,19 @@
 
 #include <string.h>
 
-#include <X11/Xlib.h>
-
 #include <glib.h>
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
-#include <gtk/gtkx.h>
-
-#ifdef XFCONF_LEGACY
-#include <dbus/dbus-glib.h>
-#endif
-
 #include <libxfce4util/libxfce4util.h>
 #include <libxfce4ui/libxfce4ui.h>
 #include <libxfce4windowing/libxfce4windowing.h>
 #include <xfconf/xfconf.h>
+
+#ifdef ENABLE_X11
+#include <X11/Xlib.h>
+#include <gdk/gdkx.h>
+#include <gtk/gtkx.h>
+#endif
 
 #include <common/xfwm-common.h>
 
@@ -47,7 +45,9 @@
 #define WORKSPACE_NAMES_PROP       "/general/workspace_names"
 #define WORKSPACE_COUNT_PROP       "/general/workspace_count"
 
+#ifdef ENABLE_X11
 static Window opt_socket_id = 0;
+#endif
 static gboolean opt_version = FALSE;
 
 
@@ -279,6 +279,7 @@ xfconf_workspace_count_changed(XfconfChannel *channel,
 
     if (xfw_windowing_get() == XFW_WINDOWING_X11)
     {
+#ifdef ENABLE_X11
         GdkDisplay *gdkdisplay = gdk_display_get_default();
         GdkScreen *gdkscreen = gdk_display_get_default_screen(gdkdisplay);
         Display *display = gdk_x11_display_get_xdisplay(gdkdisplay);
@@ -298,6 +299,7 @@ xfconf_workspace_count_changed(XfconfChannel *channel,
         XSendEvent(display, root, False, SubstructureRedirectMask | SubstructureNotifyMask, &event);
         if (gdk_x11_display_error_trap_pop(gdkdisplay) != 0)
             g_message("Failed to update number of workspaces");
+#endif
     }
     else if (xfw_windowing_get() == XFW_WINDOWING_WAYLAND)
     {
@@ -481,7 +483,9 @@ workspace_dialog_response (GtkWidget *dialog,
 
 static GOptionEntry entries[] =
 {
+#ifdef ENABLE_X11
     { "socket-id", 's', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_INT, &opt_socket_id, N_("Settings manager socket"), N_("SOCKET ID") },
+#endif
     { "version", 'V', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, &opt_version, N_("Version information"), NULL },
     { NULL }
 };
@@ -491,9 +495,7 @@ int
 main(int argc, gchar **argv)
 {
     GtkBuilder *builder;
-    GtkWidget *dialog;
-    GtkWidget *plug;
-    GtkWidget *plug_child;
+    GtkWidget *dialog = NULL;
     XfconfChannel *channel;
     XfwScreen *screen;
     GError *cli_error = NULL;
@@ -534,37 +536,45 @@ main(int argc, gchar **argv)
     if(builder) {
         workspace_dialog_configure_widgets (builder, channel, screen);
 
-        if(opt_socket_id == 0) {
-            dialog = GTK_WIDGET (gtk_builder_get_object (builder, "main-dialog"));
-            gtk_widget_show (dialog);
-            g_signal_connect (dialog, "response", G_CALLBACK (workspace_dialog_response), NULL);
-
-            /* To prevent the settings dialog to be saved in the session */
-            gdk_x11_set_sm_client_id ("FAKE ID");
-
-            gtk_main ();
-
-            gtk_widget_destroy(dialog);
-        } else {
+#ifdef ENABLE_X11
+        if (opt_socket_id > 0 && xfw_windowing_get () == XFW_WINDOWING_X11)
+        {
             /* Create plug widget */
-            plug = gtk_plug_new (opt_socket_id);
+            GtkWidget *plug = gtk_plug_new (opt_socket_id);
             g_signal_connect (plug, "delete-event", G_CALLBACK (gtk_main_quit), NULL);
             gtk_widget_show (plug);
 
             /* Get plug child widget */
-            plug_child = GTK_WIDGET (gtk_builder_get_object (builder, "plug-child"));
+            GtkWidget *plug_child = GTK_WIDGET (gtk_builder_get_object (builder, "plug-child"));
             xfwm_widget_reparent (plug_child, plug);
             gtk_widget_show (plug_child);
 
-            /* To prevent the settings dialog to be saved in the session */
-            gdk_x11_set_sm_client_id ("FAKE ID");
-
             /* Stop startup notification */
             gdk_notify_startup_complete ();
-
-            /* Enter main loop */
-            gtk_main ();
+        } else
+#endif
+        {
+            dialog = GTK_WIDGET (gtk_builder_get_object (builder, "main-dialog"));
+            gtk_widget_show (dialog);
+            g_signal_connect (dialog, "response", G_CALLBACK (workspace_dialog_response), NULL);
         }
+
+#ifdef ENABLE_X11
+        if (xfw_windowing_get () == XFW_WINDOWING_X11)
+        {
+            /* To prevent the settings dialog to be saved in the session */
+            gdk_x11_set_sm_client_id ("FAKE ID");
+        }
+#endif
+
+        /* Enter main loop */
+        gtk_main ();
+
+        if (dialog != NULL)
+        {
+            gtk_widget_destroy(dialog);
+        }
+        g_object_unref (builder);
     }
 
     xfconf_shutdown();

@@ -26,6 +26,7 @@ executable(
     libxfce4ui,
     libxfce4kbd,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
   ],
   link_with: [
@@ -56,6 +57,7 @@ executable(
     gtk,
     libxfce4ui,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
   ],
   link_with: [

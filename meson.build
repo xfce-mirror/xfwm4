@@ -48,77 +48,82 @@ libxfce4kbd = dependency('libxfce4kbd-private-3', version: dependency_versions['
 libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['libxfce4util'])
 libxfce4windowing = dependency('libxfce4windowing-0', version: dependency_versions['libxfce4windowing'])
 xfconf = dependency('libxfconf-0', version: dependency_versions['xfconf'])
-libx11 = dependency('x11', version: dependency_versions['libx11'])
-xinerama = dependency('xinerama', version: dependency_versions['xinerama'])
+libx11 = dependency('x11', version: dependency_versions['libx11'], required: get_option('x11'))
+xinerama = dependency('xinerama', version: dependency_versions['xinerama'], required: get_option('x11'))
 
 feature_cflags = []
 
-libxi = dependency('xi', version: dependency_versions['libxi'], required: get_option('xi2'))
-if libxi.found()
-  feature_cflags += '-DHAVE_XI2=1'
-endif
+enable_x11 = libx11.found() and xinerama.found()
+if enable_x11
+  feature_cflags += '-DENABLE_X11=1'
 
-libxres = dependency('xres', version: dependency_versions['libxres'], required: get_option('xres'))
-if libxres.found()
-  feature_cflags += '-DHAVE_XRES=1'
-endif
+  libxi = dependency('xi', version: dependency_versions['libxi'], required: get_option('xi2'))
+  if libxi.found()
+    feature_cflags += '-DHAVE_XI2=1'
+  endif
 
-libxext = dependency('xext', version: dependency_versions['libxext'], required: get_option('xsync'))
-if libxext.found()
-  feature_cflags += '-DHAVE_XSYNC=1'
-endif
+  libxres = dependency('xres', version: dependency_versions['libxres'], required: get_option('xres'))
+  if libxres.found()
+    feature_cflags += '-DHAVE_XRES=1'
+  endif
 
-libepoxy = dependency('epoxy', version: dependency_versions['libepoxy'], required: get_option('epoxy'))
-if libepoxy.found()
-  feature_cflags += '-DHAVE_EPOXY=1'
-endif
+  libxext = dependency('xext', version: dependency_versions['libxext'], required: get_option('xsync'))
+  if libxext.found()
+    feature_cflags += '-DHAVE_XSYNC=1'
+  endif
 
-libstartup = dependency('libstartup-notification-1.0', version: dependency_versions['libstartup'], required: get_option('startup-notification'))
-if libstartup.found()
-  feature_cflags += '-DHAVE_LIBSTARTUP_NOTIFICATION=1'
-endif
+  libepoxy = dependency('epoxy', version: dependency_versions['libepoxy'], required: get_option('epoxy'))
+  if libepoxy.found()
+    feature_cflags += '-DHAVE_EPOXY=1'
+  endif
 
-libxrender = dependency('xrender', version: dependency_versions['libxrender'], required: get_option('render'))
-if libxrender.found()
-  feature_cflags += '-DHAVE_RENDER=1'
-endif
+  libstartup = dependency('libstartup-notification-1.0', version: dependency_versions['libstartup'], required: get_option('startup-notification'))
+  if libstartup.found()
+    feature_cflags += '-DHAVE_LIBSTARTUP_NOTIFICATION=1'
+  endif
 
-libxrandr = dependency('xrandr', version: dependency_versions['libxrandr'], required: get_option('randr'))
-if libxrandr.found()
-  feature_cflags += '-DHAVE_RANDR=1'
-endif
+  libxrender = dependency('xrender', version: dependency_versions['libxrender'], required: get_option('render'))
+  if libxrender.found()
+    feature_cflags += '-DHAVE_RENDER=1'
+  endif
 
-xpresent_deps = []
-xpresent_deps += dependency('xpresent', version: dependency_versions['libxpresent'], required: get_option('xpresent'))
-xpresent_deps += dependency('presentproto', version: dependency_versions['presentproto'], required: get_option('xpresent'))
-enable_xpresent = not get_option('xpresent').disabled()
-foreach dep : xpresent_deps
-  enable_xpresent = enable_xpresent and dep.found()
-endforeach
-if enable_xpresent
-  feature_cflags += '-DHAVE_PRESENT_EXTENSION=1'
-endif
+  libxrandr = dependency('xrandr', version: dependency_versions['libxrandr'], required: get_option('randr'))
+  if libxrandr.found()
+    feature_cflags += '-DHAVE_RANDR=1'
+  endif
 
-compositor_deps = []
-compositor_deps += dependency('xrender', version: dependency_versions['libxrender'], required: get_option('compositor'))
-compositor_deps += dependency('xcomposite', version: dependency_versions['libxcomposite'], required: get_option('compositor'))
-compositor_deps += dependency('xdamage', version: dependency_versions['libxdamage'], required: get_option('compositor'))
-compositor_deps += dependency('xfixes', version: dependency_versions['libxfixes'], required: get_option('compositor'))
-enable_compositor = not get_option('compositor').disabled()
-foreach dep : compositor_deps
-  enable_compositor = enable_compositor and dep.found()
-endforeach
-if enable_compositor
-  feature_cflags += '-DHAVE_COMPOSITOR=1'
-endif
+  xpresent_deps = []
+  xpresent_deps += dependency('xpresent', version: dependency_versions['libxpresent'], required: get_option('xpresent'))
+  xpresent_deps += dependency('presentproto', version: dependency_versions['presentproto'], required: get_option('xpresent'))
+  enable_xpresent = not get_option('xpresent').disabled()
+  foreach dep : xpresent_deps
+    enable_xpresent = enable_xpresent and dep.found()
+  endforeach
+  if enable_xpresent
+    feature_cflags += '-DHAVE_PRESENT_EXTENSION=1'
+  endif
 
-if get_option('poswin')
-  feature_cflags += '-DSHOW_POSITION=1'
-endif
+  compositor_deps = []
+  compositor_deps += dependency('xrender', version: dependency_versions['libxrender'], required: get_option('compositor'))
+  compositor_deps += dependency('xcomposite', version: dependency_versions['libxcomposite'], required: get_option('compositor'))
+  compositor_deps += dependency('xdamage', version: dependency_versions['libxdamage'], required: get_option('compositor'))
+  compositor_deps += dependency('xfixes', version: dependency_versions['libxfixes'], required: get_option('compositor'))
+  enable_compositor = not get_option('compositor').disabled()
+  foreach dep : compositor_deps
+    enable_compositor = enable_compositor and dep.found()
+  endforeach
+  if enable_compositor
+    feature_cflags += '-DHAVE_COMPOSITOR=1'
+  endif
 
-helper_path_prefix = get_option('helper-path-prefix')
-if helper_path_prefix == ''
-  helper_path_prefix = get_option('prefix') / get_option('libdir')
+  if get_option('poswin')
+    feature_cflags += '-DSHOW_POSITION=1'
+  endif
+
+  helper_path_prefix = get_option('helper-path-prefix')
+  if helper_path_prefix == ''
+    helper_path_prefix = get_option('prefix') / get_option('libdir')
+  endif
 endif
 
 headers = [
@@ -226,10 +231,13 @@ xfce_revision_h = vcs_tag(
 )
 
 subdir('common')
-subdir('defaults')
-subdir('helper-dialog')
 subdir('icons')
 subdir('po')
 subdir('settings-dialogs')
-subdir('src')
 subdir('themes')
+
+if enable_x11
+  subdir('defaults')
+  subdir('helper-dialog')
+  subdir('src')
+endif
