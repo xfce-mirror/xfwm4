@@ -32,18 +32,23 @@
 #endif
 
 #include <gdk/gdk.h>
-#include <gdk/gdkx.h>
 #include <gtk/gtk.h>
-#include <gtk/gtkx.h>
-
 #include <libxfce4ui/libxfce4ui.h>
+#include <libxfce4windowing/libxfce4windowing.h>
 #include <xfconf/xfconf.h>
+
+#ifdef ENABLE_X11
+#include <gdk/gdkx.h>
+#include <gtk/gtkx.h>
+#endif
 
 #include <common/xfwm-common.h>
 
 #include "range-debouncer.h"
 
+#ifdef ENABLE_X11
 static Window opt_socket_id = 0;
+#endif
 static gboolean opt_version = FALSE;
 
 static const gchar *const modifier_list[] = {
@@ -493,7 +498,9 @@ wm_tweaks_dialog_response (GtkWidget *dialog,
 
 static GOptionEntry entries[] =
 {
+#ifdef ENABLE_X11
     { "socket-id", 's', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_INT, &opt_socket_id, N_ ("Session manager socket"), N_ ("SOCKET ID") },
+#endif
     { "version", 'v', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, &opt_version, N_ ("Version information"), NULL },
     { NULL }
 };
@@ -501,12 +508,9 @@ static GOptionEntry entries[] =
 int
 main (int argc, gchar **argv)
 {
-    GtkWidget *dialog;
-    GtkWidget *plug;
-    GtkWidget *plug_child;
+    GtkWidget *dialog = NULL;
     GtkBuilder *builder;
     GError *cli_error = NULL;
-    const gchar  *wm_name;
 
     xfce_textdomain (GETTEXT_PACKAGE, LOCALEDIR, "UTF-8");
 
@@ -520,12 +524,17 @@ main (int argc, gchar **argv)
         }
     }
 
-    wm_name = gdk_x11_screen_get_window_manager_name (gdk_screen_get_default ());
-    if (G_UNLIKELY (g_ascii_strcasecmp (wm_name, "Xfwm4")))
+#ifdef ENABLE_X11
+    if (xfw_windowing_get () == XFW_WINDOWING_X11)
     {
-        g_print ("These settings cannot work with your current window manager (%s)\n", wm_name);
-        return 1;
+        const gchar *wm_name = gdk_x11_screen_get_window_manager_name (gdk_screen_get_default ());
+        if (G_UNLIKELY (g_ascii_strcasecmp (wm_name, "Xfwm4")))
+        {
+            g_print ("These settings cannot work with your current window manager (%s)\n", wm_name);
+            return 1;
+        }
     }
+#endif
 
     if (opt_version)
     {
@@ -546,41 +555,44 @@ main (int argc, gchar **argv)
     {
         wm_tweaks_dialog_configure_widgets (builder);
 
-        if (opt_socket_id == 0)
-        {
-            dialog = GTK_WIDGET (gtk_builder_get_object (builder, "main-dialog"));
-            gtk_widget_show (dialog);
-            g_signal_connect (dialog, "response", G_CALLBACK (wm_tweaks_dialog_response), NULL);
-
-            /* To prevent the settings dialog to be saved in the session */
-            gdk_x11_set_sm_client_id ("FAKE ID");
-
-            gtk_main ();
-
-            gtk_widget_destroy (dialog);
-        }
-        else
+#ifdef ENABLE_X11
+        if (opt_socket_id > 0 && xfw_windowing_get () == XFW_WINDOWING_X11)
         {
             /* Create plug widget */
-            plug = gtk_plug_new (opt_socket_id);
+            GtkWidget *plug = gtk_plug_new (opt_socket_id);
             g_signal_connect (plug, "delete-event", G_CALLBACK (gtk_main_quit), NULL);
             gtk_widget_show (plug);
 
             /* Get plug child widget */
-            plug_child = GTK_WIDGET (gtk_builder_get_object (builder, "plug-child"));
+            GtkWidget *plug_child = GTK_WIDGET (gtk_builder_get_object (builder, "plug-child"));
             xfwm_widget_reparent (plug_child, plug);
             gtk_widget_show (plug_child);
 
-            /* To prevent the settings dialog to be saved in the session */
-            gdk_x11_set_sm_client_id ("FAKE ID");
-
             /* Stop startup notification */
             gdk_notify_startup_complete ();
-
-            /* Enter main loop */
-            gtk_main ();
+        } else
+#endif
+        {
+            dialog = GTK_WIDGET (gtk_builder_get_object (builder, "main-dialog"));
+            gtk_widget_show (dialog);
+            g_signal_connect (dialog, "response", G_CALLBACK (wm_tweaks_dialog_response), NULL);
         }
 
+#ifdef ENABLE_X11
+        if (xfw_windowing_get () == XFW_WINDOWING_X11)
+        {
+            /* To prevent the settings dialog to be saved in the session */
+            gdk_x11_set_sm_client_id ("FAKE ID");
+        }
+#endif
+
+        /* Enter main loop */
+        gtk_main ();
+
+        if (dialog != NULL)
+        {
+            gtk_widget_destroy (dialog);
+        }
         g_object_unref (builder);
     }
 
