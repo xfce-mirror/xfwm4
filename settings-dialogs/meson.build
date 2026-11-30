@@ -10,6 +10,11 @@ main_dialog_sources = [
   'xfwm4-settings.h',
 ]
 
+settings_local_links = []
+if enable_x11
+  settings_local_links += libxfwm_common
+endif
+
 executable(
   'xfwm4-settings',
   main_dialog_sources,
@@ -26,11 +31,10 @@ executable(
     libxfce4ui,
     libxfce4kbd,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
   ],
-  link_with: [
-    libxfwm_common,
-  ],
+  link_with: settings_local_links,
   install: true,
   install_dir: get_option('prefix') / get_option('bindir'),
 )
@@ -56,11 +60,10 @@ executable(
     gtk,
     libxfce4ui,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
   ],
-  link_with: [
-    libxfwm_common,
-  ],
+  link_with: settings_local_links,
   install: true,
   install_dir: get_option('prefix') / get_option('bindir'),
 )
@@ -75,7 +78,6 @@ executable(
   sources: xfwm4_resources_c,
   c_args: [
     '-DG_LOG_DOMAIN="@0@"'.format('xfwm4-workspace-settings'),
-    '-DWNCK_I_KNOW_THIS_IS_UNSTABLE=1',
   ],
   include_directories: [
     include_directories('..'),
@@ -85,12 +87,11 @@ executable(
     gtk,
     libxfce4ui,
     libxfce4util,
+    libxfce4windowing,
     xfconf,
-    libwnck,
+    libx11,
   ],
-  link_with: [
-    libxfwm_common,
-  ],
+  link_with: settings_local_links,
   install: true,
   install_dir: get_option('prefix') / get_option('bindir'),
 )
