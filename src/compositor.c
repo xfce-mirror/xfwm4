@@ -1411,6 +1411,17 @@ free_glx_data (ScreenInfo *screen_info)
 }
 
 static gboolean
+has_dri (ScreenInfo *screen_info)
+{
+    int opcode, event_base, error_base;
+
+    return (XQueryExtension (myScreenGetXDisplay (screen_info), "DRI3",
+                             &opcode, &event_base, &error_base) ||
+            XQueryExtension (myScreenGetXDisplay (screen_info), "DRI2",
+                             &opcode, &event_base, &error_base));
+}
+
+static gboolean
 init_glx (ScreenInfo *screen_info)
 {
     int error_base, event_base;
@@ -1423,6 +1434,15 @@ init_glx (ScreenInfo *screen_info)
     if (!xfwm_is_default_screen (screen_info->gscr))
     {
         g_warning ("GLX not enabled in multi-screen setups");
+        return FALSE;
+    }
+
+    /* Without DRI, GLX clients can only render in software, a renderer
+     * we reject anyway, so do not pay for loading the GL driver.
+     */
+    if (screen_info->vblank_mode == VBLANK_AUTO && !has_dri (screen_info))
+    {
+        g_info ("No DRI support, not using GLX for vsync");
         return FALSE;
     }
 
