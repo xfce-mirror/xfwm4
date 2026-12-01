@@ -1127,9 +1127,8 @@ check_gl_error (void)
 }
 
 static gboolean
-check_glx_renderer (ScreenInfo *screen_info)
+check_glx_renderer (ScreenInfo *screen_info, const char *glRenderer)
 {
-    const char *glRenderer;
     const char *blacklisted[] = {
         "Software Rasterizer",
         "Mesa X11",
@@ -1156,7 +1155,6 @@ check_glx_renderer (ScreenInfo *screen_info)
     g_return_val_if_fail (screen_info != NULL, FALSE);
     TRACE ("entering");
 
-    glRenderer = (const char *) glGetString (GL_RENDERER);
     if (glRenderer == NULL)
     {
         g_warning ("Cannot identify GLX renderer.");
@@ -1417,6 +1415,7 @@ init_glx (ScreenInfo *screen_info)
 {
     int error_base, event_base;
     int version;
+    gboolean renderer_checked;
 
     g_return_val_if_fail (screen_info != NULL, FALSE);
     TRACE ("entering");
@@ -1440,6 +1439,26 @@ init_glx (ScreenInfo *screen_info)
         g_warning ("GLX version %d is too old, GLX support disabled.", version);
         return FALSE;
     }
+
+    /* Creating a GL context initializes the whole driver, which costs a lot
+     * of memory that is not given back after destroying the context, so
+     * check the renderer beforehand when the GLX implementation allows it.
+     */
+    renderer_checked = FALSE;
+#if defined (glXQueryRendererStringMESA)
+    if (epoxy_has_glx_extension (myScreenGetXDisplay (screen_info),
+                                 screen_info->screen, "GLX_MESA_query_renderer"))
+    {
+        if (!check_glx_renderer (screen_info,
+                                 glXQueryRendererStringMESA (myScreenGetXDisplay (screen_info),
+                                                             screen_info->screen, 0,
+                                                             GLX_RENDERER_DEVICE_ID_MESA)))
+        {
+            return FALSE;
+        }
+        renderer_checked = TRUE;
+    }
+#endif
 
     if (!choose_glx_settings (screen_info))
     {
@@ -1480,7 +1499,8 @@ init_glx (ScreenInfo *screen_info)
         return FALSE;
     }
 
-    if (!check_glx_renderer (screen_info))
+    if (!renderer_checked &&
+        !check_glx_renderer (screen_info, (const char *) glGetString (GL_RENDERER)))
     {
         free_glx_data (screen_info);
 
