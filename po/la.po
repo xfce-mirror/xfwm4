@@ -75,7 +75,7 @@ msgstr "Nōmen āreae labōris"
 #: settings-dialogs/workspace-settings.c:419
 #: settings-dialogs/xfwm4-settings.c:236
 msgid "Settings manager socket"
-msgstr "Receptāculum administrātōris cōnfigūrātiōnum"
+msgstr "Receptāculum administrātōris optiōnum"
 
 #: settings-dialogs/xfce-wm-settings.desktop.in:4
 #: settings-dialogs/xfwm4-dialog.glade:61
@@ -92,7 +92,7 @@ msgid ""
 "bar;font;buttons;menu;minimize;maximize;shade;roll up;layout;keyboard "
 "shortcuts;focus;snapping;screen;workspaces;edges;corner;hide "
 "content;move;resize;moving;resizing;double click;"
-msgstr "fenestrae;administrātiō;optiōnēs;praepositiōnēs;themata;formae;ōrnāmenta;septum titulī;typus;bullae;index;redūce ad īconem;amplificā;contrahe;convolve;structūra;compendia clāviātūrae;fenestra actuōsa;adhaesiō fenestrārum;scrīnium;āreae labōris;marginēs;angulus;cēlā contenta;movē;reformā;mōtiō;reformātiō;bis cliccā;"
+msgstr "fenestrae;administrātiō;optiōnēs;praepositiōnēs;thēmata;formae;ōrnāmenta;septum titulī;typus;bullae;index;redūce ad īconem;amplificā;convolve;structūra;compendia clāviātūrae;fenestra actuōsa;adhaesiō fenestrārum;scrīnium;āreae labōris;marginēs;angulus;cēlā contenta;movē;mūtā magnitūdinem;mōtiō;mūtātiō magnitūdinis;bis cliccā;"
 
 #: settings-dialogs/xfce-wmtweaks-settings.desktop.in:4
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:54
@@ -108,7 +108,7 @@ msgid ""
 "windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title"
 " bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll "
 "up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
-msgstr "fenestrae;mōrēs;optiōnēs;praepositiōnēs;circumitiō;circumī;alternātiō;fenestra actuōsa;levat;aditus ūniversālis;clāvis;tractiō;movē;mōtiō;cēlā;compāgēs;septum titulī;amplificāta;tessellā;scrīnium;margō;angulus ardēns;adhaesiō fenestrārum;rota mūris;convolve;āreae labōris;collocātiō;temperāculum;compositiō;permitte;vetā;umbrae;ōrnāmenta;opācitās;reformā;exstīncta;praevīsum;compiz;trānsitiōnēs;"
+msgstr "fenestrae;mōrēs;optiōnēs;praepositiōnēs;percursiō;percurre;alternātiō;fenestra actuōsa;levat;aditus ūniversālis;clāvis;tractiō;movē;mōtiō;cēlā;septum titulī;amplificāta;tessellā;scrīnium;margō;angulus ardēns;adhaesiō fenestrārum;rota mūris;convolve;āreae labōris;collocātiō;temperāculum;compositiō;permitte;vetā;umbrae;ōrnāmenta;opācitās;mūtā magnitūdinem;nōn actuōsa;praevīsum;compiz;trānsitiōnēs;"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:4
 #: settings-dialogs/xfwm4-workspace-dialog.glade:44
@@ -176,7 +176,7 @@ msgstr "Fīge"
 
 #: settings-dialogs/xfwm4-dialog.glade:405
 msgid "Shade"
-msgstr "Contrahe"
+msgstr "Convolve"
 
 #: settings-dialogs/xfwm4-dialog.glade:426
 msgid "Minimize"
@@ -250,7 +250,7 @@ msgstr "<i>Longa</i>"
 
 #: settings-dialogs/xfwm4-dialog.glade:844
 msgid "<b>Focus model</b>"
-msgstr "<b>Modus fenestrae actuōsae</b>"
+msgstr "<b>Quōmodo fenestra actuōsa fit</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:870
 msgid "Automatically give focus to _newly created windows"
@@ -274,7 +274,7 @@ msgstr "<b>Levā cum actuōsa fit</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1053
 msgid "Raise window when clicking _inside application window"
-msgstr "Levā fenestram cum _in fenestrā applicātiōnis cliccās"
+msgstr "Levā fenestram cum in eā cliccās"
 
 #: settings-dialogs/xfwm4-dialog.glade:1068
 msgid "<b>Raise on click</b>"
@@ -283,7 +283,7 @@ msgstr "<b>Levā cum cliccās</b>"
 #: settings-dialogs/xfwm4-dialog.glade:1088
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:397
 msgid "_Focus"
-msgstr "_Actuōsa"
+msgstr "_Fenestra actuōsa"
 
 #: settings-dialogs/xfwm4-dialog.glade:1129
 msgid "To screen _borders"
@@ -339,7 +339,7 @@ msgstr "Cum _movēs"
 
 #: settings-dialogs/xfwm4-dialog.glade:1482
 msgid "When _resizing"
-msgstr "Cum _reformās"
+msgstr "Cum _magnitūdinem mūtās"
 
 #: settings-dialogs/xfwm4-dialog.glade:1504
 msgid "<b>Hide content of windows</b>"
@@ -347,7 +347,7 @@ msgstr "<b>Cēlā contenta fenestrārum</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1532
 msgid "The action to perform when the title-bar is double-clicked"
-msgstr "Actiō exsequenda cum septum titulī bis cliccātur"
+msgstr "Actiō cum septum titulī bis cliccās"
 
 #: settings-dialogs/xfwm4-dialog.glade:1541
 msgid "<b>Double click _action</b>"
@@ -387,7 +387,7 @@ msgstr "Sinistra"
 
 #: settings-dialogs/xfwm4-settings.c:225
 msgid "Center"
-msgstr "Pōne fenestram in mediō"
+msgstr "in mediō"
 
 #: settings-dialogs/xfwm4-settings.c:226
 msgid "Right"
@@ -456,7 +456,7 @@ msgstr "Percurre per _indicem fenestrārum"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:241
 msgid "C_ycling"
-msgstr "_Circumitiō"
+msgstr "_Percursiō fenestrārum"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:257
 msgid "Activate foc_us stealing prevention"
@@ -484,7 +484,7 @@ msgstr "_Nihil age"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:423
 msgid "Key used to _grab and move windows:"
-msgstr "Clāvis adhibita ut fenestrās capiās et moveās:"
+msgstr "Clāvis ad fenestrās capiendās et movendās:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:453
 msgid "_Raise windows when any mouse button is pressed"
@@ -492,11 +492,11 @@ msgstr "_Levā fenestrās cum quaelibet bulla mūris premitur"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:469
 msgid "Hide frame of windows when ma_ximized"
-msgstr "Celā marginēs fenestrārum cum fenestrae amplificatae sunt"
+msgstr "Cēlā marginēs fenestrārum amplificātārum"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:485
 msgid "Hide title of windows when maximized"
-msgstr "Cēlā titulum fenestrārum cum amplificātae sunt"
+msgstr "Cēlā titulōs fenestrārum amplificātārum"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:500
 msgid "Automatically _tile windows when moving toward the screen edge"
@@ -512,7 +512,7 @@ msgstr "Adhibē rotam mūris in septō titulī ad fenestram con_volvendam"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:548
 msgid "Notify of _urgency by making window's decoration blink"
-msgstr "Nūntiā rem _urgentem per ōrnāmenta fenestrae micantia"
+msgstr "Nūntiā rem urgentem: fac ut ōrnāmenta fenestrae micent"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:564
 msgid "Keep urgent windows _blinking repeatedly"
@@ -546,7 +546,7 @@ msgstr "_Āreae labōris"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:696
 msgid "_Minimum size of windows to trigger smart placement:"
-msgstr "_Minima magnitūdō fenestrārum ad collocātiōnem callidam excitandam:"
+msgstr "_Minima magnitūdō fenestrārum ad collocātiōnem callidam:"
 
 #. Smart placement size
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:750
@@ -555,7 +555,7 @@ msgstr "<i>Magna</i>"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:779
 msgid "By default, place windows:"
-msgstr "Ex praedēsignātīs, pōne fenestrās:"
+msgstr "Collocā fenestrās praedēsignātē:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:802
 msgid "At the c_enter of the screen"
@@ -567,7 +567,7 @@ msgstr "Sub cursōre mūris"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:859
 msgid "_Placement"
-msgstr "_Positiō"
+msgstr "_Collocātiō"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:876
 msgid "_Enable display compositing"
@@ -631,7 +631,7 @@ msgstr "Opācitās fenestrārum dum _moventur:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1260
 msgid "Opacity of windows during resi_ze:"
-msgstr "Opācitās fenestrārum dum re_formantur:"
+msgstr "Opācitās fenestrārum dum magnitūdō eārum mū_tātur:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1336
 msgid "Opacity of popup wi_ndows:"
@@ -647,7 +647,7 @@ msgstr "_Numerus āreārum labōris:"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:126
 msgid "Layout"
-msgstr "Dispositiō"
+msgstr "Structūra"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:174
 msgid "Names"
@@ -655,7 +655,7 @@ msgstr "Nōmina"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:194
 msgid "_General"
-msgstr "_Generalis"
+msgstr "_Generālis"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:232
 msgid ""
@@ -691,7 +691,7 @@ msgstr "Substitue exsistentem administrātōrem fenestrārum"
 
 #: src/main.c:630
 msgid "Print version information and exit"
-msgstr "Ostende īnfōrmātiōnem dē versiōne et exī"
+msgstr "Ostende notitiās dē versiōne et exī"
 
 #: src/main.c:633
 msgid "Enable debug logging"
@@ -720,7 +720,7 @@ msgstr "Ad īconem _redūce"
 
 #: src/menu.c:50
 msgid "Minimize _Other Windows"
-msgstr "Ad īconem r_edūce cēterās fenestrās"
+msgstr "Ad īconēs r_edūce cēterās fenestrās"
 
 #: src/menu.c:51
 msgid "S_how"
@@ -741,7 +741,7 @@ msgstr "Semper _super cēterās fenestrās"
 
 #: src/menu.c:56
 msgid "_Same as Other Windows"
-msgstr "_Eadem ac cēterae fenestrae"
+msgstr "_Ut cēterae fenestrae"
 
 #: src/menu.c:57
 msgid "Always _Below Other Windows"
@@ -775,7 +775,7 @@ msgstr "Semper in _āreā labōris vīsibilī"
 
 #: src/menu.c:66
 msgid "Move to Another _Workspace"
-msgstr "Movē ad āream labōris _aliam"
+msgstr "Movē ad aliam āream _labōris"
 
 #: src/menu.c:67
 msgid "Move to Another Monitor"
