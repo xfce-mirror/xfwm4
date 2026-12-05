@@ -248,15 +248,11 @@ xfconf_workspace_names_changed(XfconfChannel *channel,
 {
     GPtrArray *names;
 
-#ifdef XFCONF_LEGACY
-    if(G_VALUE_TYPE(value) !=  dbus_g_type_get_collection("GPtrArray",
-                                                          G_TYPE_VALUE))
-#else
     if(G_VALUE_TYPE(value) != G_TYPE_PTR_ARRAY)
-#endif
     {
-        g_warning("(workspace names) Expected boxed GPtrArray property, got %s",
-                  G_VALUE_TYPE_NAME(value));
+        if (G_VALUE_TYPE(value) != G_TYPE_INVALID)
+            g_warning("(workspace names) Expected boxed GPtrArray property, got %s",
+                      G_VALUE_TYPE_NAME(value));
         return;
     }
 
@@ -267,6 +263,16 @@ xfconf_workspace_names_changed(XfconfChannel *channel,
     xfconf_workspace_names_update(names, user_data);
 }
 
+
+static void
+xfconf_gvalue_free(GValue *value)
+{
+    if (value == NULL)
+        return;
+
+    g_value_unset(value);
+    g_free(value);
+}
 
 static void
 xfconf_workspace_count_changed(XfconfChannel *channel,
@@ -305,6 +311,8 @@ xfconf_workspace_count_changed(XfconfChannel *channel,
     {
         gint n_workspaces = g_value_get_int(value);
         GPtrArray *names = xfconf_channel_get_arrayv(channel, WORKSPACE_NAMES_PROP);
+        if (names == NULL)
+            names = g_ptr_array_new_with_free_func((GDestroyNotify)xfconf_gvalue_free);
 
         if (names->len < (gsize)n_workspaces)
         {
