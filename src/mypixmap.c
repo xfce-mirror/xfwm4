@@ -848,6 +848,7 @@ xfwmPixmapDrawFromGdkPixbuf (xfwmPixmap * pm, GdkPixbuf *pixbuf)
     height = MIN (gdk_pixbuf_get_height (pixbuf), pm->height);
     dest_x = (pm->width - width) / 2;
     dest_y = (pm->height - height) / 2;
+    pm->opaque = (width == pm->width) && (height == pm->height);
 
     cr = cairo_create (dest_pixmap);
     gdk_cairo_set_source_pixbuf (cr, pixbuf, dest_x, dest_y);
@@ -874,6 +875,7 @@ xfwmPixmapDrawFromGdkPixbuf (xfwmPixmap * pm, GdkPixbuf *pixbuf)
             for (x = 0; x < width; x++)
             {
                 status = pixels[(y * width + x + 1) * dpx - 1] == 0xff;
+                pm->opaque = pm->opaque && status;
                 if (status != start_status)
                 {
                     if (!status)
@@ -1028,6 +1030,7 @@ xfwmPixmapCreate (ScreenInfo * screen_info, xfwmPixmap * pm,
                                   pm->pixmap, width, height, 1);
         pm->width = width;
         pm->height = height;
+        pm->opaque = FALSE;
 #ifdef HAVE_RENDER
         pm->pict_format = XRenderFindVisualFormat (myScreenGetXDisplay (screen_info),
                                                    screen_info->visual);
@@ -1046,6 +1049,7 @@ xfwmPixmapInit (ScreenInfo * screen_info, xfwmPixmap * pm)
     pm->mask = None;
     pm->width = 0;
     pm->height = 0;
+    pm->opaque = FALSE;
 #ifdef HAVE_RENDER
     pm->pict_format = XRenderFindVisualFormat (myScreenGetXDisplay (screen_info),
                                                screen_info->visual);
@@ -1061,6 +1065,7 @@ xfwmPixmapFree (xfwmPixmap * pm)
 
     pm->width = 0;
     pm->height = 0;
+    pm->opaque = FALSE;
     if (pm->pixmap != None)
     {
         XFreePixmap (myScreenGetXDisplay(pm->screen_info), pm->pixmap);
@@ -1098,12 +1103,37 @@ xfwmPixmapFillRectangle (xfwmPixmap * src, xfwmPixmap * dst, gboolean bitmap,
     cairo_surface_t *surface_dst;
     cairo_pattern_t *pattern_src;
     cairo_t *cr;
+    Display *dpy;
+    XGCValues gv;
+    GC gc;
+    double x1, y1, x2, y2;
 
     TRACE ("(%i,%i) [%i×%i]", x, y, width, height);
 
     if ((width < 1) || (height < 1))
     {
         return;
+    }
+
+    if (bitmap && src->opaque)
+    {
+        x1 = x;
+        y1 = y;
+        x2 = x + width;
+        y2 = y + height;
+        cairo_matrix_transform_point (matrix, &x1, &y1);
+        cairo_matrix_transform_point (matrix, &x2, &y2);
+        if ((extend == CAIRO_EXTEND_REPEAT) ||
+            ((x1 >= 0) && (y1 >= 0) && (x2 <= src->width) && (y2 <= src->height)))
+        {
+            /* Opaque source, the mask is set over the whole area */
+            dpy = myScreenGetXDisplay (dst->screen_info);
+            gv.foreground = 1;
+            gc = XCreateGC (dpy, dst->mask, GCForeground, &gv);
+            XFillRectangle (dpy, dst->mask, gc, x, y, width, height);
+            XFreeGC (dpy, gc);
+            return;
+        }
     }
 
     surface_src = xfwmPixmapCreateSurface (src, bitmap);

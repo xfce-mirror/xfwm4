@@ -50,6 +50,7 @@ struct _xfwmPixmap
     Picture pict;
 #endif
     gint width, height;
+    gboolean opaque;
 };
 
 gboolean                 xfwmPixmapRenderGdkPixbuf              (xfwmPixmap *,
