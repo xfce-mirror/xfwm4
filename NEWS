@@ -1,3 +1,47 @@
+4.21.0 (2026-12-15)
+======
+- workspace-settings: Handle WORKSPACE_NAMES_PROP reset gracefully
+- Revert "compositor: Initialize repaint regions before opaque culling"
+- build: Bump requirements for Xfce 4.22
+- Suppress XfceSMClient deprecation warnings
+- Support building without X11
+- Use XfwMonitor to get screen dimensions
+- Use libxfce4windowing in the workspaces dialog
+- icons: Ensure positive dimensions
+- client: Don't reconfigure fullscreen windows on WM_NORMAL_HINTS 
+change.
+- compositor: Initialize repaint regions before opaque culling
+- I18n: Update po/LINGUAS list
+- Remove G_GNUC_CONST
+- Rename settings .desktop files
+- I18n: Update po/LINGUAS list
+- build: Fix typo in optimization level
+- Update README after switchover to meson
+- Remove autotools build
+- client: Fix use-after-free in terminateCloseDialog
+- build: Replace xdt-csource with glib-compile-resources
+- build: Automate copyright year management
+- Add meson build
+- moheli: Delete unused png file
+- I18n: Update po/LINGUAS list
+- compositor: check if 'cwindow_hash' is a valid pointer before use
+- build: Add missing libxfce4util flags
+- Update my name to the preferred format in authors
+- compositor: render full screen after startup
+- Translation Updates:
+  Albanian, Arabic, Armenian (Armenia), Asturian, Basque, Belarusian,
+  Belarusian (Tarask), Bengali, Bulgarian, Catalan, Chinese (China),
+  Chinese (Hong Kong), Chinese (Taiwan), Croatian, Czech, Danish,
+  Dutch, Eastern Armenian, English (Australia), English (Canada),
+  English (United Kingdom), Estonian, Finnish, French, Galician,
+  Georgian, German, Greek, Hebrew, Hungarian, Icelandic, Indonesian,
+  Interlingue, Italian, Japanese, Kazakh, Korean, Lao, Latin, Latvian,
+  Lithuanian, Malay, Norwegian Bokmål, Norwegian Nynorsk, Occitan (post
+  1500), Persian (Iran), Polish, Portuguese, Portuguese (Brazil),
+  Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish,
+  Thai, Turkish, Ukrainian, Urdu, Urdu (Pakistan), Uyghur, Venetian,
+  Vietnamese
+
 4.20.0 (2024-12-15)
 ======
 
