@@ -112,7 +112,7 @@ msgid ""
 "windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title"
 " bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll "
 "up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
-msgstr "logi;uzvedība;iestatījumi;pārslēgšana;fokuss;pacelšana;pieejamība;taustiņš;vilkšana;pārvietošana;slēpt;rāmis;virsraksta josla;maksimizēts;izklāt;ekrāns;mala;aktīvais stūris;piesaiste;peles ritenītis;uzrullēt;darba vietas;izvietojums;kompozitors;kompozicionēšana;iespējot;atspējot;ēnas;noformējums;necaurredzamība;mainīt izmēru;neaktīvs;priekšskatījums;pārejas;windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
+msgstr "logi;uzvedība;iestatījumi;pārslēgšana;fokuss;pacelšana;pieejamība;taustiņš;vilkšana;pārvietošana;slēpt;rāmis;virsraksta josla;maksimizēts;izklāt;ekrāns;mala;aktīvais stūris;piesaiste;peles ritenītis;uzrullēt;darba vietas;izvietojums;kompozitors;kompozitēšana;iespējot;atspējot;ēnas;noformējums;necaurspīdība;mainīt izmēru;neaktīvs;priekšskatījums;pārejas;windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:4
 #: settings-dialogs/xfwm4-workspace-dialog.glade:44
@@ -575,7 +575,7 @@ msgstr "_Izvietojums"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:876
 msgid "_Enable display compositing"
-msgstr "Ieslēgt displeja _kompozicionēšanu"
+msgstr "Ieslēgt displeja _kompozitēšanu"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:917
 msgid "Display _fullscreen overlay windows directly"
@@ -607,7 +607,7 @@ msgstr "Tālummainīt rādītāju kopā ar darbvirsmu"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1032
 msgid "Opaci_ty of window decorations:"
-msgstr "Logu noformējuma _necaurredzamība:"
+msgstr "Logu noformējuma _necaurspīdība:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1057
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1133
@@ -623,23 +623,23 @@ msgstr "<i>Caurspīdīgs</i>"
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1313
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1389
 msgid "<i>Opaque</i>"
-msgstr "<i>Necaurredzams</i>"
+msgstr "<i>Necaurspīdīgs</i>"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1108
 msgid "Opacity of _inactive windows:"
-msgstr "_Neaktīvo logu necaurredzamība:"
+msgstr "_Neaktīvo logu necaurspīdība:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1184
 msgid "Opacity of windows during _move:"
-msgstr "Logu necaurredzamība _pārvietošanas laikā:"
+msgstr "Logu necaurspīdība _pārvietošanas laikā:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1260
 msgid "Opacity of windows during resi_ze:"
-msgstr "Logu necaurredzamība _izmēra maiņas laikā:"
+msgstr "Logu necaurspīdība _izmēra maiņas laikā:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1336
 msgid "Opacity of popup wi_ndows:"
-msgstr "_Uznirstošo logu necaurredzamība:"
+msgstr "_Uznirstošo logu necaurspīdība:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1429
 msgid "C_ompositor"
