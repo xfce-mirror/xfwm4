@@ -87,6 +87,9 @@ struct _MoveResizeData
     gint oldw, oldh;
     gint handle;
     Poswin *poswin;
+    gint64 last_configure;
+    gint64 configure_interval;
+    guint configure_timeout_id;
 };
 
 static int
@@ -1336,12 +1339,72 @@ clientChangeHandle (MoveResizeData *passdata, XfwmEvent *event, int handle)
     return (grab);
 }
 
+static gint64
+clientResizeConfigureInterval (Client *c)
+{
+    GdkDisplay *display;
+    GdkMonitor *monitor;
+    gint refresh_rate;
+
+    /* Without XSync, configure once per refresh of the monitor the window is on */
+    display = c->screen_info->display_info->gdisplay;
+    monitor = gdk_display_get_monitor_at_point (display, c->x + c->width / 2, c->y + c->height / 2);
+    refresh_rate = monitor ? gdk_monitor_get_refresh_rate (monitor) : 0; /* millihertz */
+    if (refresh_rate <= 0)
+    {
+        /* Unknown, as in a nested X server */
+        refresh_rate = 60000;
+    }
+
+    return (gint64) G_USEC_PER_SEC * 1000 / refresh_rate;
+}
+
+static gboolean
+clientResizeConfigureTimeout (gpointer data)
+{
+    MoveResizeData *passdata;
+
+    passdata = (MoveResizeData *) data;
+    passdata->configure_timeout_id = 0;
+    if (!passdata->client_gone)
+    {
+        passdata->last_configure = g_get_monotonic_time ();
+        clientReconfigure (passdata->c, NO_CFG_FLAG);
+    }
+
+    return FALSE;
+}
+
+static gboolean
+clientResizeDefer (MoveResizeData *passdata)
+{
+    gint64 now;
+    guint delay;
+
+    if (passdata->configure_timeout_id)
+    {
+        return TRUE;
+    }
+    now = g_get_monotonic_time ();
+    if (now - passdata->last_configure < passdata->configure_interval)
+    {
+        delay = (passdata->last_configure + passdata->configure_interval - now) / 1000 + 1;
+        passdata->configure_timeout_id = g_timeout_add (delay, clientResizeConfigureTimeout, passdata);
+        return TRUE;
+    }
+    passdata->last_configure = now;
+
+    return FALSE;
+}
+
 static void
-clientResizeConfigure (Client *c, int pw, int ph)
+clientResizeConfigure (MoveResizeData *passdata, int pw, int ph)
 {
     ScreenInfo *screen_info;
     DisplayInfo *display_info;
+    Client *c;
 
+    c = passdata->c;
     screen_info = c->screen_info;
     display_info = screen_info->display_info;
 
@@ -1359,7 +1422,12 @@ clientResizeConfigure (Client *c, int pw, int ph)
         {
             clientXSyncRequest (c);
         }
+        else
 #endif /* HAVE_XSYNC */
+        if (clientResizeDefer (passdata))
+        {
+            return;
+        }
         clientReconfigure (c, NO_CFG_FLAG);
 #ifdef HAVE_XSYNC
     }
@@ -1521,7 +1589,7 @@ clientResizeEventFilter (XfwmEvent *event, gpointer data)
             }
             else
             {
-                clientResizeConfigure (c, prev_width, prev_height);
+                clientResizeConfigure (passdata, prev_width, prev_height);
             }
         }
         else if (passdata->use_keys)
@@ -1633,7 +1701,7 @@ clientResizeEventFilter (XfwmEvent *event, gpointer data)
         }
         else
         {
-            clientResizeConfigure (c, prev_width, prev_height);
+            clientResizeConfigure (passdata, prev_width, prev_height);
         }
     }
     else if (event->meta.type == XFWM_EVENT_BUTTON && !event->button.pressed)
@@ -1771,6 +1839,9 @@ clientResize (Client * c, int handle, XfwmEventButton *event)
     }
 
     passdata.poswin = NULL;
+    passdata.last_configure = 0;
+    passdata.configure_interval = clientResizeConfigureInterval (c);
+    passdata.configure_timeout_id = 0;
 #ifndef SHOW_POSITION
     scale = gdk_window_get_scale_factor (myScreenGetGdkWindow (screen_info));
     if ((c->size->width_inc > scale) || (c->size->height_inc > scale))
@@ -1797,6 +1868,10 @@ clientResize (Client * c, int handle, XfwmEventButton *event)
     eventFilterPush (display_info->xfilter, clientResizeEventFilter, &passdata);
     gtk_main ();
     eventFilterPop (display_info->xfilter);
+    if (passdata.configure_timeout_id)
+    {
+        g_source_remove (passdata.configure_timeout_id);
+    }
     TRACE ("leaving resize loop");
     if (passdata.client_gone)
     {
