@@ -22,7 +22,7 @@ msgstr ""
 msgid ""
 "This window might be busy and is not responding.\n"
 "Do you want to terminate the application?"
-msgstr "Бұл терезе бос емес немесе жауап бермейтін сияқты.\nҚолданбаны тоқтатуды қалайсыз ба?"
+msgstr "Бұл терезе жауап бермейді. Қолданба бос емес болуы мүмкін.\nҚолданбаның жұмысын мәжбүрлеп тоқтату керек пе?"
 
 #: helper-dialog/helper-dialog.c:87
 msgid "Warning"
@@ -30,23 +30,23 @@ msgstr "Ескерту"
 
 #: settings-dialogs/tweaks-settings.c:50
 msgid "None"
-msgstr "Ешнәрсе"
+msgstr "Жоқ"
 
 #: settings-dialogs/tweaks-settings.c:496
 msgid "Session manager socket"
-msgstr "Сессиялар басқарушысының сокеті"
+msgstr "Сеанс басқарушысының сокеті"
 
 #: settings-dialogs/tweaks-settings.c:496
 #: settings-dialogs/workspace-settings.c:419
 #: settings-dialogs/xfwm4-settings.c:236
 msgid "SOCKET ID"
-msgstr "СОКЕТ ID"
+msgstr "СОКЕТ ИДЕНТИФИКАТОРЫ"
 
 #: settings-dialogs/tweaks-settings.c:497
 #: settings-dialogs/workspace-settings.c:420
 #: settings-dialogs/xfwm4-settings.c:238
 msgid "Version information"
-msgstr "Нұсқа ақпараты"
+msgstr "Нұсқа туралы ақпарат"
 
 #: settings-dialogs/tweaks-settings.c:513
 #: settings-dialogs/workspace-settings.c:437
@@ -61,7 +61,7 @@ msgstr "."
 msgid ""
 "%s: %s\n"
 "Try %s --help to see a full list of available command line options.\n"
-msgstr "%s: %s\nКомандалық жолдың бар опцияларын қарап шығу үшін, %s --help енгізіңз.\n"
+msgstr "%s: %s\nҚолжетімді командалық жол опцияларының толық тізімін көру үшін %s --help командасын орындаңыз.\n"
 
 #: settings-dialogs/workspace-settings.c:91
 #: settings-dialogs/workspace-settings.c:106
@@ -71,7 +71,7 @@ msgstr "Жұмыс орны %d"
 
 #: settings-dialogs/workspace-settings.c:304
 msgid "Workspace Name"
-msgstr "Жұмыс орын аты"
+msgstr "Жұмыс орнының атауы"
 
 #: settings-dialogs/workspace-settings.c:419
 #: settings-dialogs/xfwm4-settings.c:236
@@ -85,7 +85,7 @@ msgstr "Терезелер басқарушысы"
 
 #: settings-dialogs/xfce-wm-settings.desktop.in:5
 msgid "Configure window behavior and shortcuts"
-msgstr "Терезе әрекеттерін мен жарлықтарды баптау"
+msgstr "Терезелердің әрекетін және пернелер тіркесімдерін баптау"
 
 #: settings-dialogs/xfce-wm-settings.desktop.in:6
 msgid ""
@@ -93,23 +93,23 @@ msgid ""
 "bar;font;buttons;menu;minimize;maximize;shade;roll up;layout;keyboard "
 "shortcuts;focus;snapping;screen;workspaces;edges;corner;hide "
 "content;move;resize;moving;resizing;double click;"
-msgstr "терезелер;басқару;баптаулар;қалаулар;темалар;стильдер;безендіру;атау жолағы;қаріп;батырмалар;қайыру;жазық қылу;көлеңкелеу;жоғары жинау;жайма;пернетақта жарлықтары;фокус;жабысу;экран;жұмыс орындары;шектер;бұрыш;құраманы жасыру;жылжыту;өлшемді өзгерту;қос шерту;"
+msgstr "терезелер;басқару;баптаулар;темалар;стильдер;безендіру;атау жолағы;қаріп;батырмалар;мәзір;қайыру;жайып ашу;атау жолағына жинау;жайма;пернелер тіркесімдері;фокус;жабыстыру;экран;жұмыс орындары;жиектер;бұрыш;мазмұнды жасыру;жылжыту;өлшемін өзгерту;қос шерту;"
 
 #: settings-dialogs/xfce-wmtweaks-settings.desktop.in:4
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:54
 msgid "Window Manager Tweaks"
-msgstr "Терезелер басқарушысының қу баптаулары"
+msgstr "Терезелер басқарушысының қосымша баптаулары"
 
 #: settings-dialogs/xfce-wmtweaks-settings.desktop.in:5
 msgid "Fine-tune window behaviour and effects"
-msgstr "Терезе әрекеттерін мен жарлықтарды туралау"
+msgstr "Терезелердің әрекеті мен эффектілерін дәл баптау"
 
 #: settings-dialogs/xfce-wmtweaks-settings.desktop.in:6
 msgid ""
 "windows;behavior;settings;preferences;cycling;cycle;switching;focus;raises;accessibility;key;dragging;move;moving;hide;frame;title"
 " bar;maximized;tile;screen;edge;hot corner;snapping;mouse wheel;roll "
 "up;workspaces;placement;compositor;compositing;enable;disable;shadows;decorations;opacity;resize;inactive;preview;compiz;transitions;"
-msgstr "терезелер;мінез-құлық;баптаулар;қалаулар;циклды ауысу;цикл;ауысу;фокус;көтеру;қол жетімділік;перне;сүйреу;жылжыту;жасыру;фрейм;атау жолағы;максималды;плитка;экран;жиек;ыстық бұрыш;жабысу;тышқанды айналдыру;жұмыс орны;орналастыру;композитор;композитинг;іске қосу;сөндіру;көлеңкелер;безендіру;мөлдірлілік;масштабтау;белсенді емес;алдын ала қарау;ауысулар;"
+msgstr "терезелер;әрекет;баптаулар;ауыстырып өту;ауысу;фокус;көтеру;арнайы мүмкіндіктер;перне;сүйреу;жылжыту;жасыру;жақтау;атау жолағы;жайып ашу;тайл;экран;жиек;белсенді бұрыш;жабыстыру;тышқан дөңгелегі;атау жолағына жинау;жұмыс орындары;орналастыру;композитор;композитинг;іске қосу;сөндіру;көлеңкелер;безендіру;мөлдір еместік;өлшемін өзгерту;белсенді емес;алдын ала қарау;compiz;ауысулар;"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:4
 #: settings-dialogs/xfwm4-workspace-dialog.glade:44
@@ -118,13 +118,13 @@ msgstr "Жұмыс орындары"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:5
 msgid "Configure layout, names and margins"
-msgstr "Жайма, атауларды мен өрістерді баптау"
+msgstr "Жайманы, атауларды және шет өрістерін баптау"
 
 #: settings-dialogs/xfce-workspaces-settings.desktop.in:6
 msgid ""
 "workspaces;settings;preferences;virtual "
 "desktops;number;windows;screen;margins;"
-msgstr "жұмыс орындар;баптаулар;қалаулар;виртуалды жұмыс үстелдер;сан;терезелер;экран;шеттер;"
+msgstr "жұмыс орындары;баптаулар;виртуалды жұмыс үстелдері;сан;терезелер;экран;шет өрістері;"
 
 #: settings-dialogs/xfwm4-dialog.glade:77
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:71
@@ -141,19 +141,19 @@ msgstr "Жаб_у"
 
 #: settings-dialogs/xfwm4-dialog.glade:163
 msgid "<b>The_me</b>"
-msgstr "<b>_Тақырыбы</b>"
+msgstr "<b>Те_ма</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:208
 msgid "<b>Title fon_t</b>"
-msgstr "<b>А_таудың қарібі</b>"
+msgstr "<b>А_тау қарпі</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:246
 msgid "<b>Title _alignment</b>"
-msgstr "<b>Атаудың тур_алауы</b>"
+msgstr "<b>Атауды тур_алау</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:283
 msgid "Click and drag the buttons to change the layout"
-msgstr "Орналасуын ауыстыру үшін батырмаларды тартып апарыңыз"
+msgstr "Батырмалардың орналасуын өзгерту үшін оларды шертіп, сүйреңіз"
 
 #: settings-dialogs/xfwm4-dialog.glade:309
 msgid "Title"
@@ -173,7 +173,7 @@ msgstr "Мәзір"
 
 #: settings-dialogs/xfwm4-dialog.glade:384
 msgid "Stick"
-msgstr "Жабыстыру"
+msgstr "Барлық жұмыс орнында көрсету"
 
 #: settings-dialogs/xfwm4-dialog.glade:405
 msgid "Shade"
@@ -185,7 +185,7 @@ msgstr "Қайыру"
 
 #: settings-dialogs/xfwm4-dialog.glade:447
 msgid "Maximize"
-msgstr "Максималды қылу"
+msgstr "Жайып ашу"
 
 #: settings-dialogs/xfwm4-dialog.glade:468
 msgid "Close"
@@ -205,7 +205,7 @@ msgstr "_Стиль"
 
 #: settings-dialogs/xfwm4-dialog.glade:553
 msgid "Define shortcuts to perform _window manager actions:"
-msgstr "Т_ерезелер басқарушысы әрекеттерін орындау үшін жарлықтарды орнатыңыз:"
+msgstr "Т_ерезелер басқарушысының әрекеттеріне пернелер тіркесімдерін тағайындаңыз:"
 
 #: settings-dialogs/xfwm4-dialog.glade:613
 msgid "_Edit"
@@ -217,7 +217,7 @@ msgstr "Та_зарту"
 
 #: settings-dialogs/xfwm4-dialog.glade:645
 msgid "_Reset to Defaults"
-msgstr "_Бастапқы түріне келтіру"
+msgstr "_Бастапқы күйге келтіру"
 
 #: settings-dialogs/xfwm4-dialog.glade:679
 msgid "_Keyboard"
@@ -225,15 +225,15 @@ msgstr "Пер_нетақта"
 
 #: settings-dialogs/xfwm4-dialog.glade:722
 msgid "Click to foc_us"
-msgstr "Фо_кус алу үшін шерту"
+msgstr "Фо_кус беру үшін шерту"
 
 #: settings-dialogs/xfwm4-dialog.glade:738
 msgid "Focus follows _mouse"
-msgstr "Фокус ты_шқанның соңынан жүреді"
+msgstr "Фокус ты_шқан курсорының ізімен жүреді"
 
 #: settings-dialogs/xfwm4-dialog.glade:765
 msgid "_Delay before window receives focus:"
-msgstr "Терезе фокус алғанға дейінгі кү_ту:"
+msgstr "Терезеге фокус беру ал_дындағы кідіріс:"
 
 #. Focus delay
 #. Raise focus delay
@@ -251,35 +251,35 @@ msgstr "<i>Ұзақ</i>"
 
 #: settings-dialogs/xfwm4-dialog.glade:844
 msgid "<b>Focus model</b>"
-msgstr "<b>Терезе фокусы</b>"
+msgstr "<b>Фокус моделі</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:870
 msgid "Automatically give focus to _newly created windows"
-msgstr "Жаңа жасалға_н терезелерге фокус беру"
+msgstr "Жаңа жасалға_н терезелерге фокусты автоматты түрде беру"
 
 #: settings-dialogs/xfwm4-dialog.glade:885
 msgid "<b>New window focus</b>"
-msgstr "<b>Жаңа терезе фокусты алады</b>"
+msgstr "<b>Жаңа терезенің фокусы</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:917
 msgid "Automatically _raise windows when they receive focus"
-msgstr "Те_резелер фокус алғанда оларды көтеру"
+msgstr "Фокус алған те_резелерді автоматты түрде көтеру"
 
 #: settings-dialogs/xfwm4-dialog.glade:942
 msgid "Delay _before raising focused window:"
-msgstr "Ф_окус алған терезені көтеру алдындағы уақыт:"
+msgstr "Ф_окус алған терезені көтеру алдындағы кідіріс:"
 
 #: settings-dialogs/xfwm4-dialog.glade:1027
 msgid "<b>Raise on focus</b>"
-msgstr "<b>Тышқан тілшесі өткен кезде терезені көрсету</b>"
+msgstr "<b>Фокус алғанда көтеру</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1053
 msgid "Raise window when clicking _inside application window"
-msgstr "Бағдар_лама терезесіне шерткенде оны көтеру"
+msgstr "Қ_олданба терезесінің ішін шерткенде оны көтеру"
 
 #: settings-dialogs/xfwm4-dialog.glade:1068
 msgid "<b>Raise on click</b>"
-msgstr "<b>Шерткенде терезені көрсету</b>"
+msgstr "<b>Шерткенде көтеру</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1088
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:397
@@ -316,7 +316,7 @@ msgstr "<i>Кең</i>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1263
 msgid "<b>Windows snapping</b>"
-msgstr "<b>Терезелердің жабысуы</b>"
+msgstr "<b>Терезелерді жабыстыру</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1300
 msgid "With the mouse _pointer"
@@ -324,7 +324,7 @@ msgstr "Ты_шқан курсорымен"
 
 #: settings-dialogs/xfwm4-dialog.glade:1316
 msgid "With a _dragged window"
-msgstr "Тарты_п апарылған тереземен"
+msgstr "Сүйре_лген тереземен"
 
 #: settings-dialogs/xfwm4-dialog.glade:1348
 msgid "_Edge resistance:"
@@ -332,7 +332,7 @@ msgstr "_Шеттердегі кедергі:"
 
 #: settings-dialogs/xfwm4-dialog.glade:1435
 msgid "<b>Wrap workspaces when reaching the screen edge</b>"
-msgstr "<b>Экран сыртына шыққан кезде жұмыс орнын ауыстыру</b>"
+msgstr "<b>Экран жиегіне жеткенде келесі жұмыс орнына ауысу</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1466
 msgid "When _moving"
@@ -344,11 +344,11 @@ msgstr "Өлше_мін өзгерткен кезде"
 
 #: settings-dialogs/xfwm4-dialog.glade:1504
 msgid "<b>Hide content of windows</b>"
-msgstr "<b>Терезелер құрамасын жасыру</b>"
+msgstr "<b>Терезелердің мазмұнын жасыру</b>"
 
 #: settings-dialogs/xfwm4-dialog.glade:1532
 msgid "The action to perform when the title-bar is double-clicked"
-msgstr "Бұл әрекет терезе атауына қос шерткенде орындалады"
+msgstr "Атау жолағын екі рет шерткенде орындалатын әрекет"
 
 #: settings-dialogs/xfwm4-dialog.glade:1541
 msgid "<b>Double click _action</b>"
@@ -368,11 +368,11 @@ msgstr "Терезені жасыру"
 
 #: settings-dialogs/xfwm4-settings.c:216
 msgid "Maximize window"
-msgstr "Терезені максималды қылу"
+msgstr "Терезені жайып ашу"
 
 #: settings-dialogs/xfwm4-settings.c:217
 msgid "Fill window"
-msgstr "Терезені жазық қылу"
+msgstr "Терезені бос орынды толтыратындай кеңейту"
 
 #: settings-dialogs/xfwm4-settings.c:218
 msgid "Always on top"
@@ -380,7 +380,7 @@ msgstr "Әрқашан үстінде"
 
 #: settings-dialogs/xfwm4-settings.c:219
 msgid "Nothing"
-msgstr "Ешнәрсе"
+msgstr "Ештеңе"
 
 #: settings-dialogs/xfwm4-settings.c:224
 msgid "Left"
@@ -396,7 +396,7 @@ msgstr "Оң жақ"
 
 #: settings-dialogs/xfwm4-settings.c:342
 msgid "Theme"
-msgstr "Тақырыбы"
+msgstr "Тема"
 
 #: settings-dialogs/xfwm4-settings.c:492
 msgid "Action"
@@ -404,12 +404,12 @@ msgstr "Әрекет"
 
 #: settings-dialogs/xfwm4-settings.c:499
 msgid "Shortcut"
-msgstr "Жарлық"
+msgstr "Пернелер тіркесімі"
 
 #: settings-dialogs/xfwm4-settings.c:894
 #, c-format
 msgid "Failed to initialize xfconf. Reason: %s"
-msgstr "Xfconf іске қосу қатесі. Себебі: %s"
+msgstr "xfconf қызметін іске қосу сәтсіз аяқталды. Себебі: %s"
 
 #: settings-dialogs/xfwm4-settings.c:905
 msgid "Could not create the settings dialog."
@@ -419,41 +419,41 @@ msgstr "Баптаулар сұхбат терезесін жасау мүмкі
 msgid ""
 "This will reset all shortcuts to their default values. Do you really want to"
 " do this?"
-msgstr "Бұл әрекет жарлықтардың барлығын бастапқы түріне келтіреді. Осыны шынымен қалайсыз ба?"
+msgstr "Барлық пернелер тіркесімдерін бастапқы күйге келтіру керек пе?"
 
 #: settings-dialogs/xfwm4-settings.c:1913
 msgid "Reset to Defaults"
-msgstr "Бастапқы түріне келтіру"
+msgstr "Бастапқы күйге келтіру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:124
 msgid ""
 "S_kip windows that have \"skip pager\"\n"
 "or \"skip taskbar\" properties set"
-msgstr "\"Ауыстырғышта көрсетпеу\" және \"есептер жолағында көрсетпеу\"\n қасиеттері орнатылған терезелерді аттап өту"
+msgstr "«Жұмыс орындарын ауыстырғышта көрсетпеу» немесе «Тапсырмалар панелінде көрсетпеу»\nқасиеті орнатылған терезелерді _аттап кету"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:141
 msgid "Cycle _through minimized windows in most recently used order"
-msgstr "Қайырылған _терезелерден ең жуырда қолданылған ретпен ауысу"
+msgstr "Қайырылған _терезелерді соңғы қолданылғанынан бастап ауыстырып өту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:157
 msgid "_Include hidden (i.e. iconified) windows"
-msgstr "_Жасырын (қайырылған) терезелерді қоса"
+msgstr "Жасырын (қайырылған) терезелерді де қа_мту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:173
 msgid "Cycle _through windows on all workspaces"
-msgstr "Ауысу кезінде барлық ж_ұмыс орындардағы терезелерді қолдану"
+msgstr "Барлық _жұмыс орындарындағы терезелерді ауыстырып өту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:189
 msgid "_Draw frame around selected window while cycling"
-msgstr "Ауы_су кезінде ерекшеленген терезеге қосымша қоршау салу"
+msgstr "Ауысу кезінде таңдалған терезенің айналасына жақтау _сызу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:205
 msgid "_Raise windows while cycling"
-msgstr "Ауы_су кезінде терезелерді алдына көтеру"
+msgstr "Ауысу кезінде терезелерді _көтеру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:221
 msgid "Cycle through windows in a _list"
-msgstr "_Тізімдегі терезелер арасында ауысу"
+msgstr "Терезелерді _тізім арқылы ауыстырып өту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:241
 msgid "C_ycling"
@@ -461,85 +461,85 @@ msgstr "Терезелер арасында ау_ысу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:257
 msgid "Activate foc_us stealing prevention"
-msgstr "Енгізу кезіндегі фокусты ұрлауға тыйым са_лу"
+msgstr "Басқа терезелердің фокусты тартып алуына ж_ол бермеу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:273
 msgid "Honor _standard ICCCM focus hint"
-msgstr "Қалыпты ICCCM _фокус тәсілін елемеу"
+msgstr "Фокус туралы _стандартты ICCCM нұсқауын ескеру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:298
 msgid "When a window raises itself:"
-msgstr "Терезе өздігімен көтерілсе:"
+msgstr "Терезе өздігінен көтерілгенде:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:321
 msgid "_Bring window on current workspace"
-msgstr "Т_ерезені ағымдағы жұмыс орнына апару"
+msgstr "Т_ерезені ағымдағы жұмыс орнына жылжыту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:338
 msgid "Switch to win_dow's workspace"
-msgstr "Тере_зенің жұмыс орнына ауысу"
+msgstr "Тере_зе орналасқан жұмыс орнына ауысу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:356
 msgid "Do _nothing"
-msgstr "_Ешнәрсе жасамау"
+msgstr "_Ештеңе істемеу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:423
 msgid "Key used to _grab and move windows:"
-msgstr "Терезелерді ұстап пен жылжыту үшін қол_данылатын перне:"
+msgstr "Терезелерді ұстау және жылжыту үшін қол_данылатын перне:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:453
 msgid "_Raise windows when any mouse button is pressed"
-msgstr "Тышқанның кез-кел_ген батырмасы басылған кезде терезені көтеру"
+msgstr "Тышқанның кез кел_ген батырмасын басқанда терезені көтеру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:469
 msgid "Hide frame of windows when ma_ximized"
-msgstr "Ма_ксималды етілген терезе қоршауын жасыру"
+msgstr "Жа_йып ашылған терезелердің жақтауын жасыру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:485
 msgid "Hide title of windows when maximized"
-msgstr "Терезе максималды етілген кезде оның атау жолағын жасыру"
+msgstr "Жайып ашылған терезелердің атау жолағын жасыру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:500
 msgid "Automatically _tile windows when moving toward the screen edge"
-msgstr "Терезелерді экран шетіне апарғанда олармен экранды автот_олтыру"
+msgstr "Терезелерді экран жиегіне жылжытқанда автоматты түрде қа_тар орналастыру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:516
 msgid "Use _edge resistance instead of window snapping"
-msgstr "Экран шеттердің кедергісін терезелер _жабысуының орнына қолдану"
+msgstr "Терезелерді _жабыстырудың орнына жиектегі кедергіні қолдану"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:532
 msgid "Use mouse wheel on title bar to ro_ll up the window"
-msgstr "Терезені атау жо_лағына жинау үшін тышқан дөңгелегін қолдану"
+msgstr "Терезені жинау үшін атау жо_лағында тышқан дөңгелегін айналдыру"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:548
 msgid "Notify of _urgency by making window's decoration blink"
-msgstr "Терезеге назар аудару керек _болса оның қоршауын жыпылықтату"
+msgstr "Назар аударуды қажет ететін терезенің _жақтауын жыпылықтату"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:564
 msgid "Keep urgent windows _blinking repeatedly"
-msgstr "Назарды талап ететін терезелер уақыт өте жыпылықта_й береді"
+msgstr "Назар аударуды қажет ететін терезелерді үздіксіз жыпылықта_ту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:587
 msgid "_Accessibility"
-msgstr "Қ_олжетерлілік"
+msgstr "А_рнайы мүмкіндіктер"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:604
 msgid "Use the _mouse wheel on the desktop to switch workspaces"
-msgstr "Жұмыс оры_ндарын ауыстыру үшін тышқан дөңгелегін қолдану"
+msgstr "Жұмыс орындарын ауыстыру үшін жұмыс үстелінде ты_шқан дөңгелегін қолдану"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:620
 msgid ""
 "_Remember and recall previous workspace\n"
 "when switching via keyboard shortcuts"
-msgstr "_Пернетақтаның ыстық батырмаларымен ауысқан кезде\nалдыңғы жұмыс орнын есте сақтау және оған қайту"
+msgstr "_Пернелер тіркесімдері арқылы ауысқанда алдыңғы жұмыс орнын\nесте сақтау және оған қайту"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:637
 msgid "Wrap workspaces depending on the actual desktop _layout"
-msgstr "Ағы_мдағы жұмыс орынның орналасуына байланысты жұмыс орындарды ауыстыру"
+msgstr "Жұмыс орындары арасында жұмыс үстелінің нақты жа_ймасына сәйкес ауысу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:653
 msgid "Wrap workspaces when _the first or the last workspace is reached"
-msgstr "Бірінші не соңғ_ы жұмыс орнына жеткен кезде әрі қарай ауысу"
+msgstr "Бірінші не соңғ_ы жұмыс орнына жеткенде қарама-қарсы шетке ауысу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:676
 msgid "_Workspaces"
@@ -556,7 +556,7 @@ msgstr "<i>Үлкен</i>"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:779
 msgid "By default, place windows:"
-msgstr "Жаңа терезелерді орналастыру:"
+msgstr "Терезелердің бастапқы орналасуы:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:802
 msgid "At the c_enter of the screen"
@@ -572,23 +572,23 @@ msgstr "_Терезелердің орналасуы"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:876
 msgid "_Enable display compositing"
-msgstr "_Эффекттерді іске қосу"
+msgstr "Экран ко_мпозитингін іске қосу"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:917
 msgid "Display _fullscreen overlay windows directly"
-msgstr "Толық экран _оверлейдегі терезелерді тура көрсету"
+msgstr "Толық экранда қабаттасатын терезелерді _тікелей көрсету"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:933
 msgid "Show windows preview in place of icons when cycling"
-msgstr "Циклды ауыстыру кезінде таңбашалар орнына терезелердің кіші көріністерін көрсету"
+msgstr "Ауысу кезінде таңбашалардың орнына терезелерді алдын ала көрсету"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:949
 msgid "Show shadows under pop_up windows"
-msgstr "Атып шығатын терезелердің _көлеңкесін көрсету"
+msgstr "Қалқымалы терезелердің астында _көлеңке көрсету"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:965
 msgid "Show shadows under _dock windows"
-msgstr "Сыбайлас терезел_ердің көлеңкесін көрсету"
+msgstr "Dock панелі терезелерінің астында көл_еңке көрсету"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:981
 msgid "Show shadows under _regular windows"
@@ -604,7 +604,7 @@ msgstr "Жұмыс үстелімен бірге курсорды масштаб
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1032
 msgid "Opaci_ty of window decorations:"
-msgstr "Терезе қ_оршауының мөлдірлілігі:"
+msgstr "Терезе безендіруінің _мөлдір еместігі:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1057
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1133
@@ -624,27 +624,27 @@ msgstr "<i>Мөлдір емес</i>"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1108
 msgid "Opacity of _inactive windows:"
-msgstr "Белсенді емес терезелердің _ мөлдірлілігі:"
+msgstr "Белсенді емес терезелердің мөлді_р еместігі:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1184
 msgid "Opacity of windows during _move:"
-msgstr "Жылж_ыту кезінде терезелердің мөлдірлілігі:"
+msgstr "Жылж_ыту кезінде терезелердің мөлдір еместігі:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1260
 msgid "Opacity of windows during resi_ze:"
-msgstr "Өл_шемін өзгерту кезінде терезелердің мөлдірлілігі:"
+msgstr "Өл_шемін өзгерту кезінде терезелердің мөлдір еместігі:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1336
 msgid "Opacity of popup wi_ndows:"
-msgstr "Атып шығатын терез_елердің мөлдірлілігі:"
+msgstr "Қалқымалы терез_елердің мөлдір еместігі:"
 
 #: settings-dialogs/xfwm4-tweaks-dialog.glade:1429
 msgid "C_ompositor"
-msgstr "_Эффекттер"
+msgstr "К_омпозитор"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:90
 msgid "_Number of workspaces:"
-msgstr "Жұмыс оры_ндар саны:"
+msgstr "Жұмыс орындары_ның саны:"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:126
 msgid "Layout"
@@ -661,26 +661,26 @@ msgstr "Жал_пы"
 #: settings-dialogs/xfwm4-workspace-dialog.glade:232
 msgid ""
 "Margins are areas on the edges of the screen where no window will be placed"
-msgstr "Өрістер - бұл экран бұрыштарындағы аймақтар, оларға терезелер қойылмайды"
+msgstr "Шет өрістері — экран жиектеріндегі терезелер орналастырылмайтын аймақтар"
 
 #: settings-dialogs/xfwm4-workspace-dialog.glade:393
 msgid "_Margins"
-msgstr "Өрі_стер"
+msgstr "Шет өрі_стері"
 
 #. TRANSLATORS: "(on %s)" is like "running on" the name of the other host
 #: src/client.c:211
 #, c-format
 msgid "%s (on %s)"
-msgstr "%s (%s орналасады)"
+msgstr "%s (%s ішінде)"
 
 #: src/keyboard.c:139 src/settings.c:156
 #, c-format
 msgid "Unsupported keyboard modifier '%s'"
-msgstr "Қолдауы жоқ \"%s\" пернетақта түрлендіргіші"
+msgstr "«%s» пернетақта модификаторына қолдау көрсетілмейді"
 
 #: src/main.c:616
 msgid "Set the compositor mode"
-msgstr "Композитинг режиміне өту"
+msgstr "Композитинг режимін орнату"
 
 #: src/main.c:618
 msgid "Set the vblank mode"
@@ -692,11 +692,11 @@ msgstr "Ағымдағы терезелер басқарушысын алмас�
 
 #: src/main.c:630
 msgid "Print version information and exit"
-msgstr "Нұсқа ақпаратын шығару мен шығу"
+msgstr "Нұсқа туралы ақпаратты шығарып, жұмысты аяқтау"
 
 #: src/main.c:633
 msgid "Enable debug logging"
-msgstr "Жөндеу журналдауын іске қосу"
+msgstr "Жөндеу ақпаратын журналға жазуды іске қосу"
 
 #: src/main.c:673
 msgid "[ARGUMENTS...]"
@@ -705,15 +705,15 @@ msgstr "[АРГУМЕНТТЕР...]"
 #: src/main.c:680
 #, c-format
 msgid "Type \"%s --help\" for usage."
-msgstr "Қолдану ақпаратын қарау үшін \"%s --help\" енгізіңіз."
+msgstr "Қолдану туралы ақпаратты көру үшін «%s --help» енгізіңіз."
 
 #: src/menu.c:47
 msgid "Ma_ximize"
-msgstr "Терезені жа_зық қылу"
+msgstr "Жайып а_шу"
 
 #: src/menu.c:48
 msgid "Unma_ximize"
-msgstr "Тере_зені жазық емес қылу"
+msgstr "Бастапқы өлшеміне келті_ру"
 
 #: src/menu.c:49
 msgid "Mi_nimize"
@@ -733,7 +733,7 @@ msgstr "Жы_лжыту"
 
 #: src/menu.c:53
 msgid "_Resize"
-msgstr "Ө_лшемін өзгерту"
+msgstr "Өлше_мін өзгерту"
 
 #. ----------------------------------------------
 #: src/menu.c:55
@@ -746,7 +746,7 @@ msgstr "Басқа терезелермен _бір деңгейде"
 
 #: src/menu.c:57
 msgid "Always _Below Other Windows"
-msgstr "Басқа терезелердің арт_ында"
+msgstr "Әрқашан басқа терезелердің арт_ында"
 
 #. ----------------------------------------------
 #: src/menu.c:59
@@ -755,7 +755,7 @@ msgstr "Терезені атау жолағына жинау"
 
 #: src/menu.c:60
 msgid "Roll Window Down"
-msgstr "Терезені атау жолағынан қайтару"
+msgstr "Терезені атау жолағынан жаю"
 
 #: src/menu.c:61
 msgid "_Fullscreen"
@@ -767,7 +767,7 @@ msgstr "Т_олық экраннан шығу"
 
 #: src/menu.c:63
 msgid "Context _Help"
-msgstr "Контекст _көмегі"
+msgstr "Ко_нтекстік көмек"
 
 #. ----------------------------------------------
 #: src/menu.c:65
@@ -793,19 +793,19 @@ msgstr "_Шығу"
 
 #: src/menu.c:76
 msgid "Restart"
-msgstr "Қайта қосу"
+msgstr "Қайта іске қосу"
 
 #: src/menu.c:453
 #, c-format
 msgid "%s: GtkMenu failed to grab the pointer\n"
-msgstr "%s: GtkMenu курсорды басқаруды ала алмады\n"
+msgstr "%s: GtkMenu курсорды басқара алмады\n"
 
 #: src/terminate.c:77
 #, c-format
 msgid "Error reading data from child process: %s\n"
-msgstr "Ұрпақ үрдісінен мәліметтерді оқу қатесі: %s\n"
+msgstr "Еншілес процестен деректерді оқу қатесі: %s\n"
 
 #: src/terminate.c:135
 #, c-format
 msgid "Cannot spawn helper-dialog: %s\n"
-msgstr "Сұхбат терезесін шақыру мүмкін емес: %s\n"
+msgstr "helper-dialog бағдарламасын іске қосу мүмкін емес: %s\n"
